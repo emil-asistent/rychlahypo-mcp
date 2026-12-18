@@ -1,11 +1,13 @@
-# Rychlá Hypo MCP server – Czech mortgages
+# Rychlá Hypo MCP server – Czech mortgages, insurance and household finance
 
 Remote MCP server with Czech mortgage data for AI assistants and agents. It answers questions like *"What mortgage rate can I get in the Czech Republic?"* or *"How much will a Czech bank lend me on a 60 000 CZK net income?"* for the six largest Czech mortgage banks: Česká spořitelna, ČSOB, Komerční banka, UniCredit Bank, Raiffeisenbank and mBank.
 
 - **Endpoint:** `https://rychlahypo.cz/mcp` (Streamable HTTP, stateless)
-- **Auth:** none · free · 20 requests per minute per IP
+- **Auth:** none · free
 - **Official MCP Registry:** `cz.rychlahypo/mortgages`
 - **Docs (CZ):** https://rychlahypo.cz/api-dokumentace · **OpenAPI:** https://rychlahypo.cz/openapi.json
+
+One connector covers the whole family: mortgages (rychlahypo.cz), insurance (pojisteni.rychlahypo.cz) and household planning (plan.rychlahypo.cz).
 
 This repository only documents the hosted server. The calculation engine runs on rychlahypo.cz and is not open source.
 
@@ -14,11 +16,19 @@ This repository only documents the hosted server. The calculation engine runs on
 | Tool | What it does |
 |---|---|
 | `get_mortgage_rates` | Current offered rates of 6 Czech banks by fixation period (1, 3, 5, 7, 10 years) with APRC (RPSN), LTV surcharges, limits and fees. Verified daily in the banks' calculators. |
-| `compare_mortgages` | Monthly payment, APRC, total cost and total interest of a given loan at each bank, sorted from cheapest. |
+| `compare_mortgages` | Monthly payment, APRC, total cost and total interest of a given loan bank by bank. |
 | `calculate_max_mortgage` | How much each bank will lend, or whether a requested amount gets approved, from household income, debts, children and property. Uses each bank's own credit methodology (DSTI, DTI, LTV, living costs, income recognition). |
+| `get_mortgage_result` | Reads a saved calculation again, in full once the user has verified a contact on the website. |
+| `calculate_life_insurance_need` | How much life, disability, illness and injury cover a household needs, with reasons and Czech state benefits. |
+| `start_car_insurance_quote`, `start_property_insurance_quote`, `get_insurance_quote` | Live quotes from cooperating Czech insurers. Quotes take a few minutes. |
+| `calculate_emergency_fund`, `calculate_retirement_savings`, `project_savings_growth`, `calculate_pension_contribution` | Household reserve, retirement, savings and Czech DPS pension calculators. |
 | `get_advisor_contact` | How to get a binding assessment and free arrangement with a licensed mortgage intermediary. |
 
-No personal data is needed (ages and amounts only) and nothing is stored.
+## The best offer is unlocked on the website
+
+`compare_mortgages`, `calculate_max_mortgage` and the insurance quotes return every offer except the best one. The response says so openly in `locked_offer` and gives an `unlock_url`. The user opens it, sees the calculation already filled in and unlocks the best offer for free with a code sent by e-mail. An adviser may then contact them. After that `get_mortgage_result` or `get_insurance_quote` returns the complete result to the assistant as well.
+
+The connector never asks for names or contact details. Mortgage inputs are ages and amounts. Car and property quotes also need a birth date, a postal code and vehicle or building details. Inputs are stored encrypted for 7 days so that the link works, then deleted.
 
 ## Connect
 
@@ -57,4 +67,4 @@ Rychlá Hypo is operated by Kurdiovsky s.r.o. Mortgages are arranged by Jan Kurd
 
 ### Česky
 
-Veřejný MCP server Rychlé Hypo: aktuální sazby hypoték 6 bank s RPSN, srovnání splátek a kolik vám která banka půjčí podle své metodiky. Zdarma, bez klíče a bez osobních údajů. Dokumentace: https://rychlahypo.cz/api-dokumentace
+Veřejný MCP server Rychlé Hypo: sazby hypoték 6 bank s RPSN, srovnání splátek, kolik vám která banka půjčí, ceny pojištění auta a nemovitosti, potřeba životního pojištění, rezerva a spoření na důchod. Nejlepší nabídku odkryjete zdarma na webu po ověření kontaktu. Zdarma a bez klíče. Dokumentace: https://rychlahypo.cz/api-dokumentace

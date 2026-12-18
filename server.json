@@ -1,14 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cz.rychlahypo/mortgages",
-  "title": "Rychlá Hypo – Czech mortgages",
-  "description": "Czech mortgage rates, payment comparison and max loan per bank for 6 major Czech banks.",
-  "version": "1.0.0",
+  "title": "Rychlá Hypo – Czech mortgages and insurance",
+  "description": "Czech mortgages, car, home and life insurance, savings: real calculations bank by bank.",
+  "version": "2.0.0",
   "websiteUrl": "https://rychlahypo.cz/api-dokumentace",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://rychlahypo.cz/mcp"
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/emil-asistent/rychlahypo-mcp",
+    "source": "github"
+  }
 }
